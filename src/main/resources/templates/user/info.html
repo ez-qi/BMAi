@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html th:with="user=${session.loginUser}">
+<head>
+    <meta charset="UTF-8">
+    <title>个人中心</title>
+</head>
+<body>
+<h2>个人信息</h2>
+<p>用户名：[[${user.username}]]</p>
+<p>邮箱：[[${user.email}]]</p>
+<p>角色：[[${user.role}]]</p>
+<p>状态：[[${user.status == 1 ? '正常' : '禁用'}]]</p>
+<a href="/index">返回</a>
+</body>
+</html>

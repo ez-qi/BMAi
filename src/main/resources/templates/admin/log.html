@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>登录日志</title>
+</head>
+<body>
+<h2>登录日志</h2>
+<table border="1">
+    <tr><th>用户<th>IP<th>时间</tr>
+    <tr th:each="log:${list}">
+        <td>[[${log.username}]]
+        <td>[[${log.ip}]]
+        <td>[[${log.loginTime}]]
+    </tr>
+</table>
+</body>
+</html>
