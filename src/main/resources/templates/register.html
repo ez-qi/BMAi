@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #42a5f5, #478edf);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .register-box {
+            background: white;
+            width: 100%;
+            max-width: 460px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        .register-box h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 24px;
+        }
+        .input-item {
+            margin-bottom: 20px;
+        }
+        .input-item label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 14px;
+        }
+        .input-item input {
+            width: 100%;
+            height: 44px;
+            padding: 0 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: border 0.3s;
+        }
+        .input-item input:focus {
+            border-color: #42a5f5;
+        }
+        .captcha-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .captcha-box input {
+            flex: 1;
+        }
+        .captcha-box img {
+            height: 44px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+        .btn {
+            width: 100%;
+            height: 46px;
+            background: #42a5f5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #3393e0;
+        }
+        .msg {
+            text-align: center;
+            color: #f56c6c;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .link a {
+            color: #42a5f5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="register-box">
+    <h2>用户注册</h2>
+
+    <div th:if="${msg}" class="msg" th:text="${msg}"></div>
+
+    <form action="/register" method="post" onsubmit="return checkRegister()">
+        <div class="input-item">
+            <label>用户名</label>
+            <input type="text" name="username" id="username" placeholder="请输入用户名" required>
+        </div>
+
+        <div class="input-item">
+            <label>密码</label>
+            <input type="password" name="password" id="password" placeholder="请输入密码" required>
+        </div>
+
+        <div class="input-item">
+            <label>确认密码</label>
+            <input type="password" name="repassword" id="repassword" placeholder="请再次输入密码" required>
+        </div>
+
+        <div class="input-item">
+            <label>邮箱</label>
+            <input type="email" name="email" id="email" placeholder="请输入邮箱" required>
+        </div>
+
+        <div class="input-item">
+            <label>验证码</label>
+            <div class="captcha-box">
+                <input type="text" name="captcha" placeholder="验证码" required>
+                <img src="/captcha" onclick="this.src='/captcha?'+Math.random()" alt="点击刷新">
+            </div>
+        </div>
+
+        <button type="submit" class="btn">注册</button>
+    </form>
+
+    <div class="link">
+        已有账号？<a href="/login">立即登录</a>
+    </div>
+</div>
+
+<script>
+    function checkRegister() {
+        let username = document.getElementById("username").value.trim();
+        let pwd = document.getElementById("password").value.trim();
+        let repwd = document.getElementById("repassword").value.trim();
+        let email = document.getElementById("email").value.trim();
+
+        if (!username) {
+            alert("请输入用户名");
+            return false;
+        }
+        if (!pwd) {
+            alert("请输入密码");
+            return false;
+        }
+        if (pwd !== repwd) {
+            alert("两次输入的密码不一致！");
+            return false;
+        }
+        if (!email) {
+            alert("请输入邮箱");
+            return false;
+        }
+        // 简单邮箱格式校验
+        let emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailReg.test(email)) {
+            alert("请输入正确的邮箱格式");
+            return false;
+        }
+        return true;
+    }
+</script>
+</body>
+</html>
