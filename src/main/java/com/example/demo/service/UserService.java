@@ -10,7 +10,10 @@ public class UserService {
     @Autowired
     private UserMapper userMapper;
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-
+    // 新增：根据用户名查询用户（登录核心方法）
+    public User findByUsername(String username) {
+        return userMapper.findByUsername(username);
+    }
     public User login(String username, String password){
         User user = userMapper.findByUsername(username);
         if(user == null || user.getStatus() == 0) return null;
