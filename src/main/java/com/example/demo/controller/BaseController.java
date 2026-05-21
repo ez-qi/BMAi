@@ -176,6 +176,7 @@ public class BaseController {
             return "redirect:/login"; // 非管理员跳登录页
         }
         model.addAttribute("user", loginUser);
-        return "admin/index"; // 对应templates/admin/index.html
+        // 修复点：从 "admin/index" 改为 "index"，指向统一的首页模板
+        return "index";
     }
 }

@@ -11,7 +11,7 @@
  Target Server Version : 50744 (5.7.44-log)
  File Encoding         : 65001
 
- Date: 14/05/2026 20:22:38
+ Date: 21/05/2026 19:53:25
 */
 
 SET NAMES utf8mb4;
@@ -27,7 +27,7 @@ CREATE TABLE `login_log`  (
   `ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '登录IP',
   `login_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '登录时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '登录日志表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '登录日志表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of login_log
@@ -35,6 +35,9 @@ CREATE TABLE `login_log`  (
 INSERT INTO `login_log` VALUES (1, 'sgq', '0:0:0:0:0:0:0:1', '2026-05-14 20:04:49');
 INSERT INTO `login_log` VALUES (2, 'sgq', '0:0:0:0:0:0:0:1', '2026-05-14 20:07:25');
 INSERT INTO `login_log` VALUES (3, 'sgq', '0:0:0:0:0:0:0:1', '2026-05-14 20:08:12');
+INSERT INTO `login_log` VALUES (4, 'admin', '0:0:0:0:0:0:0:1', '2026-05-21 19:14:48');
+INSERT INTO `login_log` VALUES (5, 'admin', '0:0:0:0:0:0:0:1', '2026-05-21 19:37:01');
+INSERT INTO `login_log` VALUES (6, 'admin', '0:0:0:0:0:0:0:1', '2026-05-21 19:37:24');
 
 -- ----------------------------
 -- Table structure for user
@@ -49,12 +52,12 @@ CREATE TABLE `user`  (
   `status` int(11) NULL DEFAULT 1 COMMENT '状态（1启用/0禁用）',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_username`(`username`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of user
 -- ----------------------------
 INSERT INTO `user` VALUES (1, 'sgq', '$2a$10$KNx/.d5EBSMh25pQz8pbBe8/P3.W84zklB68S6mC9jw9ELFb0MBMS', 'sgq@qq.com', 'admin', 1);
-INSERT INTO `user` VALUES (2, 'admin', '$2a$10$7wZ9R85o689Xh8X9Y7y8y7u7U6I5J4H3G2F1D0S9A8B7C6D5E4', 'admin@demo.com', 'admin', 1);
+INSERT INTO `user` VALUES (2, 'admin', '$2a$10$RrYJG5oDP0B79x7iv2GgbunsCN8k2ARvFX3TOLikltP0tr0ONR.DS', 'admin@demo.com', 'admin', 1);
 
 SET FOREIGN_KEY_CHECKS = 1;
