@@ -8,16 +8,11 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class WebConfig implements WebMvcConfigurer {
     @Autowired
     private LoginInterceptor loginInterceptor;
-    @Autowired
-    private AdminInterceptor adminInterceptor;
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(loginInterceptor)
                 .addPathPatterns("/**")
                 .excludePathPatterns("/login","/register","/captcha","/css/**","/js/**");
-
-        registry.addInterceptor(adminInterceptor)
-                .addPathPatterns("/admin/**");
     }
 }

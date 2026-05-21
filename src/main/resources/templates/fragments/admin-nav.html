@@ -1,0 +1,11 @@
+<!-- templates/fragments/admin-nav.html -->
+<div th:fragment="adminNav">
+    <div class="admin-nav" style="margin-bottom: 20px;">
+        <a href="/index" class="admin-btn">首页</a>
+        <a href="/user/info" class="admin-btn">个人中心</a>
+        <a href="/user/pwd" class="admin-btn">修改密码</a>
+        <a th:if="${session.loginUser.role == 'admin'}" href="/admin/user" class="admin-btn">用户管理</a>
+        <a th:if="${session.loginUser.role == 'admin'}" href="/admin/log" class="admin-btn">登录日志</a>
+        <a href="/logout" class="admin-btn">退出</a>
+    </div>
+</div>

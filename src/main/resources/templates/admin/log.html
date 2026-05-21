@@ -3,15 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <title>登录日志</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
 </head>
-<body>
+<body class="admin-container">
 <h2>登录日志</h2>
-<table border="1">
-    <tr><th>用户<th>IP<th>时间</tr>
+<!-- 引入后台导航片段 -->
+<div th:replace="fragments/admin-nav :: adminNav"></div>
+
+<table class="admin-table">
+    <tr><th>用户</th><th>IP</th><th>时间</th></tr>
     <tr th:each="log:${list}">
-        <td>[[${log.username}]]
-        <td>[[${log.ip}]]
-        <td>[[${log.loginTime}]]
+        <td>[[${log.username}]]</td>
+        <td>[[${log.ip}]]</td>
+        <td>[[${log.loginTime}]]</td>
     </tr>
 </table>
 </body>

@@ -100,10 +100,10 @@ public class BaseController {
             loginLogMapper.add(loginLog); // 插入日志到数据库
 
             // 步骤7：根据角色跳转（管理员/普通用户）
-            if ("admin".equals(user.getRole())) {
-                return "redirect:/admin/index"; // 管理员跳后台首页
+            if ("admin".equals(user.getRole().trim())) { // 增加trim()避免空格问题
+                return "redirect:/admin/index";
             } else {
-                return "redirect:/index"; // 普通用户跳首页
+                return "redirect:/index";
             }
 
         } catch (Exception e) {

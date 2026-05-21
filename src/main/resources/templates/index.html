@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html th:with="user=${session.loginUser}">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8">
     <title>首页</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
 </head>
-<body>
-<h1>欢迎 [[${user.username}]]</h1>
-<a href="/user/info">个人中心</a>
-<a href="/user/pwd">修改密码</a>
-<a th:if="${user.role == 'admin'}" href="/admin/user">用户管理</a>
-<a th:if="${user.role == 'admin'}" href="/admin/log">登录日志</a>
-<a href="/logout">退出</a>
+<body class="admin-container">
+<h1>欢迎 [[${session.loginUser.username}]]</h1>
+<!-- 引入后台导航片段 -->
+<div th:replace="fragments/admin-nav :: adminNav"></div>
 </body>
 </html>

@@ -1,15 +1,20 @@
 <!DOCTYPE html>
-<html th:with="user=${session.loginUser}">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>个人中心</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
 </head>
-<body>
+<body class="admin-container">
 <h2>个人信息</h2>
-<p>用户名：[[${user.username}]]</p>
-<p>邮箱：[[${user.email}]]</p>
-<p>角色：[[${user.role}]]</p>
-<p>状态：[[${user.status == 1 ? '正常' : '禁用'}]]</p>
-<a href="/index">返回</a>
+<!-- 引入后台导航片段 -->
+<div th:replace="fragments/admin-nav :: adminNav"></div>
+
+<table class="admin-table">
+    <tr><th>用户名</th><td>[[${session.loginUser.username}]]</td></tr>
+    <tr><th>邮箱</th><td>[[${session.loginUser.email}]]</td></tr>
+    <tr><th>角色</th><td>[[${session.loginUser.role}]]</td></tr>
+    <tr><th>状态</th><td>[[${session.loginUser.status == 1 ? '正常' : '禁用'}]]</td></tr>
+</table>
 </body>
 </html>
