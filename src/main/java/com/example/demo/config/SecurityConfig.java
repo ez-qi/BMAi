@@ -22,9 +22,13 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/register", "/captcha", "/css/**", "/js/**").permitAll()
-                        // 关键：放行/admin/**（交给LoginInterceptor做角色校验）
+                        // 1. 放行所有静态资源（关键：修复403核心）
+                        .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
+                        // 2. 放行登录/注册/验证码接口
+                        .requestMatchers("/login", "/register", "/captcha").permitAll()
+                        // 3. 放行管理员路径（交给自定义拦截器校验角色）
                         .requestMatchers("/admin/**").permitAll()
+                        // 4. 其他请求需登录
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form.disable())

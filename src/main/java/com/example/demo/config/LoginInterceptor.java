@@ -17,7 +17,7 @@ public class LoginInterceptor implements HandlerInterceptor {
 
         // 1. 放行无需登录的请求
         if ("/login".equals(uri) || "/register".equals(uri) || "/captcha".equals(uri)
-                || uri.startsWith("/css/") || uri.startsWith("/js/")) {
+                || uri.startsWith("/src/main/static/resources/css/") || uri.startsWith("/js/")) {
             return true;
         }
 
