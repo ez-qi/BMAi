@@ -12,5 +12,5 @@ public interface LoginLogMapper {
 
 
     @Select("SELECT * FROM login_log ORDER BY login_time DESC")
-    List<LoginLog> list();
+    List<LoginLog> findAll();
 }

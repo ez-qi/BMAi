@@ -15,9 +15,12 @@ public class LoginInterceptor implements HandlerInterceptor {
         String uri = request.getRequestURI();
         String method = request.getMethod();
 
-        // 1. 放行无需登录的请求
+        // 1. 放行无需登录的请求：修正静态资源路径 + 新增业务放行规则
         if ("/login".equals(uri) || "/register".equals(uri) || "/captcha".equals(uri)
-                || uri.startsWith("/src/main/static/resources/css/") || uri.startsWith("/js/")) {
+                // 正确的静态资源请求路径（匹配WebConfig中的放行规则）
+                || uri.startsWith("/css/") || uri.startsWith("/js/") || uri.startsWith("/images/")
+                // 放行退出登录（避免拦截）
+                || "/logout".equals(uri)) {
             return true;
         }
 
@@ -31,16 +34,14 @@ public class LoginInterceptor implements HandlerInterceptor {
 
         // 3. 校验管理员角色（仅/admin/**路径需要）
         if (uri.startsWith("/admin/")) {
-            // 严格校验角色：去空格、转小写，避免数据库存储格式问题
             String role = loginUser.getRole() == null ? "" : loginUser.getRole().trim().toLowerCase();
             if (!"admin".equals(role)) {
-                // 非管理员重定向到普通首页，并提示权限不足
                 response.sendRedirect("/index?msg=权限不足，仅管理员可访问！");
                 return false;
             }
         }
 
-        // 4. 放行
+        // 4. 所有校验通过，放行（包括修改密码、其他业务页面）
         return true;
     }
 }

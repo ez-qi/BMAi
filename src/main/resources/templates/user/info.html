@@ -8,7 +8,7 @@
 <body class="admin-container">
 <h2>个人信息</h2>
 <!-- 引入后台导航片段 -->
-<div th:replace="fragments/admin-nav :: adminNav"></div>
+<div th:replace="fragments/adminNav :: adminNav"></div>
 
 <table class="admin-table">
     <tr><th>用户名</th><td>[[${session.loginUser.username}]]</td></tr>

@@ -1,21 +1,29 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>登录日志</title>
+    <!-- 引入公共样式 -->
     <link rel="stylesheet" th:href="@{/css/common.css}">
 </head>
-<body class="admin-container">
-<h2>登录日志</h2>
-<!-- 引入后台导航片段 -->
-<div th:replace="fragments/admin-nav :: adminNav"></div>
+<body>
+<!-- 引入管理员导航片段 -->
+<div th:replace="fragments/adminNav :: adminNav"></div>
 
-<table class="admin-table">
-    <tr><th>用户</th><th>IP</th><th>时间</th></tr>
-    <tr th:each="log:${list}">
-        <td>[[${log.username}]]</td>
-        <td>[[${log.ip}]]</td>
-        <td>[[${log.loginTime}]]</td>
+<h2>登录日志</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>用户名</th>
+        <th>登录IP</th>
+        <th>登录时间</th>
+    </tr>
+    <!-- 循环渲染登录日志 -->
+    <tr th:each="log : ${logList}">
+        <td th:text="${log.id}"></td>
+        <td th:text="${log.username}"></td>
+        <td th:text="${log.ip}"></td>
+        <td th:text="${log.loginTime}"></td>
     </tr>
 </table>
 </body>

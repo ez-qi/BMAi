@@ -1,35 +1,29 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>用户管理</title>
+    <!-- 引入公共样式 -->
     <link rel="stylesheet" th:href="@{/css/common.css}">
 </head>
-<body class="admin-container">
-<h2>用户列表</h2>
-<!-- 引入后台导航片段 -->
-<div th:replace="fragments/admin-nav :: adminNav"></div>
+<body>
+<!-- 引入管理员导航片段 -->
+<div th:replace="fragments/adminNav :: adminNav"></div>
 
-<table class="admin-table">
+<h2>用户管理</h2>
+<table border="1" cellpadding="8" cellspacing="0">
     <tr>
         <th>ID</th>
         <th>用户名</th>
-        <th>邮箱</th>
         <th>角色</th>
         <th>状态</th>
-        <th>操作</th>
     </tr>
-    <tr th:each="u:${list}">
-        <td>[[${u.id}]]</td>
-        <td>[[${u.username}]]</td>
-        <td>[[${u.email}]]</td>
-        <td>[[${u.role}]]</td>
-        <td>[[${u.status == 1 ? '启用' : '禁用'}]]</td>
-        <td>
-            <a th:href="@{/admin/user/status(id=${u.id},status=1)}" class="admin-btn">启用</a>
-            <a th:href="@{/admin/user/status(id=${u.id},status=0)}" class="admin-btn">禁用</a>
-            <a th:href="@{/admin/user/del(id=${u.id})}" class="admin-btn">删除</a>
-        </td>
+    <!-- 循环渲染用户列表 -->
+    <tr th:each="user : ${userList}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.username}"></td>
+        <td th:text="${user.role}"></td>
+        <td th:text="${user.status == 1 ? '启用' : '禁用'}"></td>
     </tr>
 </table>
 </body>

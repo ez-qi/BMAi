@@ -26,4 +26,5 @@ public interface UserMapper {
     // ========== 新增这行！解决 selectById 报错 ==========
     @Select("SELECT * FROM user WHERE id=#{id}")
     User selectById(Integer id);
+    List<User> findAll();
 }
