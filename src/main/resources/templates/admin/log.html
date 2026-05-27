@@ -3,96 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <title>登录日志</title>
+    <!-- 引入公共样式 -->
     <link rel="stylesheet" th:href="@{/css/common.css}">
-    <style>
-        .toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding: 16px 20px;
-            background: #f8f9fa;
-            border-radius: var(--radius-sm);
-        }
-        .toolbar .count {
-            font-size: 14px;
-            color: var(--text-mid);
-        }
-        .toolbar .count strong {
-            color: var(--primary);
-            font-size: 18px;
-        }
-        .log-time {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-        }
-        .log-time .icon {
-            font-size: 14px;
-        }
-        .ip-badge {
-            display: inline-block;
-            padding: 4px 10px;
-            background: rgba(74, 144, 217, 0.08);
-            color: var(--primary);
-            border-radius: 6px;
-            font-size: 13px;
-            font-family: monospace;
-        }
-        .user-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-        .user-badge .icon {
-            font-size: 16px;
-        }
-    </style>
-    <base target="_blank">
 </head>
-<body class="admin-container">
-<h2>登录日志</h2>
-
+<body>
+<!-- 引入管理员导航片段 -->
 <div th:replace="fragments/adminNav :: adminNav"></div>
 
-<div class="toolbar">
-    <div class="count">
-        共 <strong th:text="${#lists.size(logList)}">0</strong> 条记录
-    </div>
-</div>
-
-<table class="admin-table">
-    <thead>
+<h2>登录日志</h2>
+<table border="1" cellpadding="8" cellspacing="0">
     <tr>
-        <th style="width: 60px;">ID</th>
-        <th>用户</th>
+        <th>ID</th>
+        <th>用户名</th>
         <th>登录IP</th>
         <th>登录时间</th>
     </tr>
-    </thead>
-    <tbody>
+    <!-- 循环渲染登录日志 -->
     <tr th:each="log : ${logList}">
         <td th:text="${log.id}"></td>
-        <td>
-                    <span class="user-badge">
-                        <span class="icon">&#128100;</span>
-                        <span th:text="${log.username}"></span>
-                    </span>
-        </td>
-        <td>
-            <span class="ip-badge" th:text="${log.ip}"></span>
-        </td>
-        <td>
-                    <span class="log-time">
-                        <span class="icon">&#128197;</span>
-                        <span th:text="${log.loginTime}"></span>
-                    </span>
-        </td>
+        <td th:text="${log.username}"></td>
+        <td th:text="${log.ip}"></td>
+        <td th:text="${log.loginTime}"></td>
     </tr>
-    </tbody>
 </table>
 </body>
 </html>

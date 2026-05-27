@@ -5,98 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>用户注册</title>
     <link rel="stylesheet" th:href="@{/css/common.css}">
-    <style>
-        .logo-area {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-        .logo-area .icon {
-            width: 72px;
-            height: 72px;
-            background: linear-gradient(135deg, var(--secondary), #00a8e8);
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            color: white;
-            margin-bottom: 12px;
-            box-shadow: 0 6px 20px rgba(0, 201, 167, 0.3);
-        }
-        .logo-area p {
-            color: var(--text-light);
-            font-size: 14px;
-        }
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-        @media (max-width: 480px) {
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-        }
-        .agreement {
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            margin-bottom: 20px;
-            font-size: 13px;
-            color: var(--text-mid);
-        }
-        .agreement input {
-            margin-top: 3px;
-            accent-color: var(--primary);
-        }
-        .agreement a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-    </style>
-    <base target="_blank">
 </head>
 <body>
 <div class="form-box">
-    <div class="logo-area">
-        <div class="icon">&#128100;</div>
-        <h2>创建账户</h2>
-        <p>填写以下信息完成注册</p>
-    </div>
-
+    <h2>用户注册</h2>
+    <!-- 引入提示信息片段 -->
     <div th:replace="fragments/msg :: msgTip(msg)"></div>
 
     <form action="/register" method="post" onsubmit="return checkRegister()">
         <div class="input-item">
             <label>用户名</label>
-            <input type="text" name="username" id="username" placeholder="设置用户名" required>
+            <input type="text" name="username" id="username" placeholder="请输入用户名" required>
         </div>
-
-        <div class="form-row">
-            <div class="input-item">
-                <label>密码</label>
-                <input type="password" name="password" id="password" placeholder="设置密码" required>
-            </div>
-            <div class="input-item">
-                <label>确认密码</label>
-                <input type="password" name="repassword" id="repassword" placeholder="再次输入密码" required>
-            </div>
+        <div class="input-item">
+            <label>密码</label>
+            <input type="password" name="password" id="password" placeholder="请输入密码" required>
         </div>
-
+        <div class="input-item">
+            <label>确认密码</label>
+            <input type="password" name="repassword" id="repassword" placeholder="请再次输入密码" required>
+        </div>
         <div class="input-item">
             <label>邮箱</label>
-            <input type="email" name="email" id="email" placeholder="example@email.com" required>
+            <input type="email" name="email" id="email" placeholder="请输入邮箱" required>
         </div>
-
         <div class="input-item">
             <label>验证码</label>
             <div class="captcha-box">
-                <input type="text" name="captcha" placeholder="输入验证码" required maxlength="4">
-                <img src="/captcha" onclick="this.src='/captcha?'+Math.random()" alt="点击刷新" title="点击刷新">
+                <input type="text" name="captcha" placeholder="验证码" required>
+                <img src="/captcha" onclick="this.src='/captcha?'+Math.random()" alt="点击刷新">
             </div>
         </div>
-
-        <button type="submit" class="btn">立即注册</button>
+        <button type="submit" class="btn">注册</button>
     </form>
 
     <div class="link">

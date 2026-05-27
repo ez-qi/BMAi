@@ -5,83 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>用户登录</title>
     <link rel="stylesheet" th:href="@{/css/common.css}">
-    <style>
-        .logo-area {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-        .logo-area .icon {
-            width: 72px;
-            height: 72px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            color: white;
-            margin-bottom: 12px;
-            box-shadow: 0 6px 20px rgba(74, 144, 217, 0.3);
-        }
-        .logo-area p {
-            color: var(--text-light);
-            font-size: 14px;
-        }
-        .remember-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            font-size: 13px;
-        }
-        .remember-row label {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--text-mid);
-            cursor: pointer;
-        }
-        .remember-row input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: var(--primary);
-        }
-        .remember-row a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .remember-row a:hover {
-            text-decoration: underline;
-        }
-        .divider {
-            display: flex;
-            align-items: center;
-            margin: 24px 0;
-            color: var(--text-light);
-            font-size: 13px;
-        }
-        .divider::before,
-        .divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: #e8ecf1;
-        }
-        .divider span {
-            padding: 0 16px;
-        }
-    </style>
-    <base target="_blank">
 </head>
 <body>
 <div class="form-box">
-    <div class="logo-area">
-        <div class="icon">&#128274;</div>
-        <h2>欢迎回来</h2>
-        <p>请登录您的账户以继续</p>
-    </div>
-
+    <h2>用户登录</h2>
+    <!-- 引入提示信息片段 -->
     <div th:replace="fragments/msg :: msgTip(msg)"></div>
 
     <form action="/login" method="post" onsubmit="return checkLogin()">
@@ -96,15 +24,12 @@
         <div class="input-item">
             <label>验证码</label>
             <div class="captcha-box">
-                <input type="text" name="captcha" placeholder="输入验证码" required maxlength="4">
-                <img src="/captcha" onclick="this.src='/captcha?'+Math.random()" alt="点击刷新" title="点击刷新">
+                <input type="text" name="captcha" placeholder="验证码" required>
+                <img src="/captcha" onclick="this.src='/captcha?'+Math.random()" alt="点击刷新">
             </div>
         </div>
-
-        <button type="submit" class="btn">安全登录</button>
+        <button type="submit" class="btn">登录</button>
     </form>
-
-    <div class="divider"><span>或</span></div>
 
     <div class="link">
         还没有账号？<a href="/register">立即注册</a>
