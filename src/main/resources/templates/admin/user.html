@@ -3,28 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <title>用户管理</title>
-    <!-- 引入公共样式 -->
     <link rel="stylesheet" th:href="@{/css/common.css}">
+    <style>
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 16px 20px;
+            background: #f8f9fa;
+            border-radius: var(--radius-sm);
+        }
+        .toolbar .count {
+            font-size: 14px;
+            color: var(--text-mid);
+        }
+        .toolbar .count strong {
+            color: var(--primary);
+            font-size: 18px;
+        }
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+        .action-btn {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .action-btn.edit {
+            background: rgba(74, 144, 217, 0.1);
+            color: var(--primary);
+        }
+        .action-btn.edit:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .action-btn.delete {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+        }
+        .action-btn.delete:hover {
+            background: var(--danger);
+            color: white;
+        }
+        .role-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .role-tag.admin {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+        }
+        .role-tag.user {
+            background: rgba(74, 144, 217, 0.1);
+            color: var(--primary);
+        }
+    </style>
+    <base target="_blank">
 </head>
-<body>
-<!-- 引入管理员导航片段 -->
+<body class="admin-container">
+<h2>用户管理</h2>
+
 <div th:replace="fragments/adminNav :: adminNav"></div>
 
-<h2>用户管理</h2>
-<table border="1" cellpadding="8" cellspacing="0">
+<div class="toolbar">
+    <div class="count">
+        共 <strong th:text="${#lists.size(userList)}">0</strong> 位用户
+    </div>
+</div>
+
+<table class="admin-table">
+    <thead>
     <tr>
-        <th>ID</th>
+        <th style="width: 60px;">ID</th>
         <th>用户名</th>
+        <th>邮箱</th>
         <th>角色</th>
         <th>状态</th>
+        <th style="width: 140px;">操作</th>
     </tr>
-    <!-- 循环渲染用户列表 -->
+    </thead>
+    <tbody>
     <tr th:each="user : ${userList}">
         <td th:text="${user.id}"></td>
-        <td th:text="${user.username}"></td>
-        <td th:text="${user.role}"></td>
-        <td th:text="${user.status == 1 ? '启用' : '禁用'}"></td>
+        <td>
+            <strong th:text="${user.username}"></strong>
+        </td>
+        <td th:text="${user.email}"></td>
+        <td>
+            <span class="role-tag" th:class="'role-tag ' + ${user.role}" th:text="${user.role}"></span>
+        </td>
+        <td>
+            <span class="status-enabled" th:if="${user.status == 1}">启用</span>
+            <span class="status-disabled" th:if="${user.status != 1}">禁用</span>
+        </td>
+        <td>
+            <div class="action-btns">
+                <a class="action-btn edit" href="#">编辑</a>
+                <a class="action-btn delete" href="#">删除</a>
+            </div>
+        </td>
     </tr>
+    </tbody>
 </table>
 </body>
 </html>

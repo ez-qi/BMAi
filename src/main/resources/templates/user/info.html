@@ -4,17 +4,84 @@
     <meta charset="UTF-8">
     <title>个人中心</title>
     <link rel="stylesheet" th:href="@{/css/common.css}">
+    <style>
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 30px;
+            padding: 24px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: var(--radius-sm);
+        }
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(74, 144, 217, 0.3);
+            flex-shrink: 0;
+        }
+        .profile-header .info h3 {
+            font-size: 22px;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+        .profile-header .info p {
+            color: var(--text-mid);
+            font-size: 14px;
+        }
+        .info-table {
+            max-width: 600px;
+        }
+        .info-table th {
+            width: 140px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+        }
+    </style>
+    <base target="_blank">
 </head>
 <body class="admin-container">
-<h2>个人信息</h2>
-<!-- 引入后台导航片段 -->
+<h2>个人中心</h2>
+
 <div th:replace="fragments/adminNav :: adminNav"></div>
 
-<table class="admin-table">
-    <tr><th>用户名</th><td>[[${session.loginUser.username}]]</td></tr>
-    <tr><th>邮箱</th><td>[[${session.loginUser.email}]]</td></tr>
-    <tr><th>角色</th><td>[[${session.loginUser.role}]]</td></tr>
-    <tr><th>状态</th><td>[[${session.loginUser.status == 1 ? '正常' : '禁用'}]]</td></tr>
+<div class="profile-header">
+    <div class="avatar">&#128100;</div>
+    <div class="info">
+        <h3>[[${session.loginUser.username}]]</h3>
+        <p>账户基本信息概览</p>
+    </div>
+</div>
+
+<table class="admin-table info-table">
+    <tr>
+        <th>用户名</th>
+        <td>[[${session.loginUser.username}]]</td>
+    </tr>
+    <tr>
+        <th>邮箱</th>
+        <td>[[${session.loginUser.email}]]</td>
+    </tr>
+    <tr>
+        <th>角色</th>
+        <td>
+            <span class="status-enabled" th:if="${session.loginUser.role == 'admin'}">管理员</span>
+            <span class="status-enabled" th:if="${session.loginUser.role != 'admin'}" style="background: rgba(74, 144, 217, 0.12); color: var(--primary);">普通用户</span>
+        </td>
+    </tr>
+    <tr>
+        <th>状态</th>
+        <td>
+            <span class="status-enabled" th:if="${session.loginUser.status == 1}">正常</span>
+            <span class="status-disabled" th:if="${session.loginUser.status != 1}">禁用</span>
+        </td>
+    </tr>
 </table>
 </body>
 </html>

@@ -4,25 +4,68 @@
     <meta charset="UTF-8">
     <title>修改密码</title>
     <link rel="stylesheet" th:href="@{/css/common.css}">
+    <style>
+        .pwd-card {
+            max-width: 480px;
+            background: white;
+            padding: 32px;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            margin-top: 20px;
+        }
+        .pwd-card h3 {
+            font-size: 18px;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f2f5;
+        }
+        .pwd-tips {
+            background: #fff8e1;
+            border-left: 4px solid var(--warning);
+            padding: 12px 16px;
+            margin-bottom: 24px;
+            border-radius: 0 8px 8px 0;
+            font-size: 13px;
+            color: #856404;
+        }
+        .pwd-tips strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+    </style>
+    <base target="_blank">
 </head>
 <body class="admin-container">
 <h2>修改密码</h2>
-<!-- 引入后台导航片段 -->
+
 <div th:replace="fragments/adminNav :: adminNav"></div>
 
-<!-- 引入提示信息片段（复用样式） -->
-<div th:replace="fragments/msg :: msgTip(msg)"></div>
+<div class="pwd-card">
+    <h3>&#128274; 密码修改</h3>
 
-<form method="post" action="/user/pwd" class="admin-form">
-    <div class="input-item">
-        <label>原密码</label>
-        <input type="password" name="oldPwd" required>
+    <div class="pwd-tips">
+        <strong>安全提示</strong>
+        修改密码后需要重新登录，请确保新密码包含字母和数字，长度不少于6位。
     </div>
-    <div class="input-item">
-        <label>新密码</label>
-        <input type="password" name="newPwd" required>
-    </div>
-    <button type="submit" class="btn" style="width: auto; padding: 0 20px;">保存</button>
-</form>
+
+    <div th:replace="fragments/msg :: msgTip(msg)"></div>
+
+    <form method="post" action="/user/pwd" class="admin-form">
+        <div class="input-item">
+            <label>当前密码</label>
+            <input type="password" name="oldPwd" placeholder="请输入当前密码" required>
+        </div>
+        <div class="input-item">
+            <label>新密码</label>
+            <input type="password" name="newPwd" placeholder="设置新密码" required minlength="6">
+        </div>
+        <div class="input-item">
+            <label>确认新密码</label>
+            <input type="password" name="confirmPwd" placeholder="再次输入新密码" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-sm">保存修改</button>
+    </form>
+</div>
 </body>
 </html>

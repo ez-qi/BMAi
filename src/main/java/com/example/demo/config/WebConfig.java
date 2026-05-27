@@ -14,11 +14,10 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(loginInterceptor)
-                .addPathPatterns("/**") // 拦截所有请求
-                // 放行静态资源+基础接口（和Security保持一致）
+                .addPathPatterns("/**")
                 .excludePathPatterns(
-                        "/login", "/register", "/captcha",
-                        "/css/**", "/js/**", "/images/**" // 关键：放行静态资源
+                        "/login", "/register", "/captcha", "/logout",
+                        "/css/**", "/js/**", "/images/**"
                 );
     }
 }

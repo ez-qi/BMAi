@@ -1,118 +1,484 @@
-/* static/css/common.css */
+
+
+/* ========== 基础重置与变量 ========== */
+:root {
+    --primary: #4a90d9;
+    --primary-dark: #357abd;
+    --primary-light: #6ba8e8;
+    --secondary: #00c9a7;
+    --danger: #e74c3c;
+    --warning: #f39c12;
+    --success: #2ecc71;
+    --text-dark: #2c3e50;
+    --text-mid: #546e7a;
+    --text-light: #90a4ae;
+    --bg-gradient-start: #667eea;
+    --bg-gradient-end: #764ba2;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+    --shadow-hover: 0 15px 50px rgba(0, 0, 0, 0.18);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Microsoft YaHei", sans-serif;
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
+
 body {
-    background: linear-gradient(135deg, #42a5f5, #478edf);
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
 }
+
+/* ========== 表单卡片（登录/注册） ========== */
 .form-box {
-    background: white;
+    background: var(--card-bg);
     width: 100%;
-    max-width: 460px;
-    padding: 40px;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    max-width: 420px;
+    padding: 48px 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    animation: slideUp 0.5s ease-out;
+    position: relative;
+    overflow: hidden;
 }
+
+.form-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .form-box h2 {
     text-align: center;
-    margin-bottom: 30px;
-    color: #333;
-    font-size: 24px;
+    margin-bottom: 32px;
+    color: var(--text-dark);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 1px;
 }
+
+/* ========== 输入框 ========== */
 .input-item {
-    margin-bottom: 20px;
+    margin-bottom: 22px;
+    position: relative;
 }
+
 .input-item label {
     display: block;
     margin-bottom: 8px;
-    color: #555;
-    font-size: 14px;
+    color: var(--text-mid);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
+
 .input-item input {
     width: 100%;
-    height: 44px;
-    padding: 0 15px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
+    height: 48px;
+    padding: 0 16px;
+    border: 2px solid #e8ecf1;
+    border-radius: var(--radius-sm);
     font-size: 15px;
+    color: var(--text-dark);
     outline: none;
-    transition: border 0.3s;
+    transition: var(--transition);
+    background: #fafbfc;
 }
+
 .input-item input:focus {
-    border-color: #42a5f5;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(74, 144, 217, 0.1);
 }
+
+.input-item input::placeholder {
+    color: #b0bec5;
+    font-size: 14px;
+}
+
+/* ========== 验证码区域 ========== */
 .captcha-box {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
+
 .captcha-box input {
     flex: 1;
 }
+
 .captcha-box img {
-    height: 44px;
-    border-radius: 6px;
+    height: 48px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    border: 1px solid #ddd;
-}
-.btn {
-    width: 100%;
-    height: 46px;
-    background: #42a5f5;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: background 0.3s;
-    margin-top: 10px;
-}
-.btn:hover {
-    background: #3393e0;
-}
-.msg {
-    text-align: center;
-    color: #f56c6c;
-    margin-bottom: 15px;
-    font-size: 14px;
-}
-.link {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 14px;
-}
-.link a {
-    color: #42a5f5;
-    text-decoration: none;
+    border: 2px solid #e8ecf1;
+    transition: var(--transition);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 
-/* 后台页面通用样式 */
-.admin-container {
-    width: 90%;
-    margin: 20px auto;
+.captcha-box img:hover {
+    border-color: var(--primary);
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
+
+/* ========== 按钮 ========== */
+.btn {
+    width: 100%;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 14px;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(74, 144, 217, 0.35);
+    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* 小按钮（如保存按钮） */
+.btn-sm {
+    width: auto;
+    padding: 0 28px;
+    height: 42px;
+    font-size: 14px;
+}
+
+/* ========== 消息提示 ========== */
+.msg {
+    text-align: center;
+    color: var(--danger);
+    margin-bottom: 18px;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 16px;
+    background: rgba(231, 76, 60, 0.08);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--danger);
+    animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* 成功消息 */
+.msg-success {
+    color: var(--success);
+    background: rgba(46, 204, 113, 0.08);
+    border-left-color: var(--success);
+}
+
+/* ========== 链接 ========== */
+.link {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    transition: var(--transition);
+}
+
+.link a::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s;
+}
+
+.link a:hover {
+    color: var(--primary-dark);
+}
+
+.link a:hover::after {
+    width: 100%;
+}
+
+/* ========== 后台页面通用样式 ========== */
+.admin-container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto;
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    animation: slideUp 0.4s ease-out;
+}
+
+.admin-container h1,
+.admin-container h2 {
+    color: var(--text-dark);
+    margin-bottom: 28px;
+    font-size: 24px;
+    font-weight: 600;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #f0f2f5;
+}
+
+.admin-container h1 {
+    font-size: 28px;
+}
+
+/* ========== 导航栏 ========== */
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: var(--radius-sm);
+    border: 1px solid #e8ecf1;
+}
+
+.admin-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: var(--text-mid);
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: var(--transition);
+    background: white;
+    border: 1px solid #e8ecf1;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.admin-btn:hover {
+    color: var(--primary);
+    background: white;
+    border-color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(74, 144, 217, 0.15);
+}
+
+.admin-btn:active {
+    transform: translateY(0);
+}
+
+/* 退出按钮特殊样式 */
+.admin-nav a[href="/logout"] {
+    color: var(--danger);
+    border-color: rgba(231, 76, 60, 0.2);
+}
+
+.admin-nav a[href="/logout"]:hover {
+    background: var(--danger);
+    color: white;
+    border-color: var(--danger);
+}
+
+/* ========== 表格 ========== */
 .admin-table {
     width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 16px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
 }
-.admin-table th, .admin-table td {
-    border: 1px solid #ddd;
-    padding: 8px 12px;
+
+.admin-table th,
+.admin-table td {
+    padding: 14px 18px;
     text-align: left;
+    border-bottom: 1px solid #eef2f7;
 }
+
 .admin-table th {
-    background-color: #f5f5f5;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
-.admin-btn {
-    margin-right: 8px;
-    text-decoration: none;
-    color: #42a5f5;
+
+.admin-table td {
+    color: var(--text-mid);
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.admin-table tbody tr:hover td {
+    background: #f8fbff;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 状态标签 */
+.status-enabled {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(46, 204, 113, 0.12);
+    color: var(--success);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-disabled {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(231, 76, 60, 0.12);
+    color: var(--danger);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ========== 个人信息表格 ========== */
+.admin-table.info-table th {
+    width: 120px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+}
+
+.admin-table.info-table td {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+/* ========== 表单（修改密码等） ========== */
+.admin-form {
+    max-width: 480px;
+    margin-top: 20px;
+}
+
+.admin-form .input-item {
+    margin-bottom: 24px;
+}
+
+.admin-form .input-item label {
+    font-size: 14px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* ========== 响应式适配 ========== */
+@media (max-width: 768px) {
+    .form-box {
+        padding: 32px 24px;
+        margin: 10px;
+    }
+
+    .admin-container {
+        width: 95%;
+        padding: 24px;
+        margin: 15px auto;
+    }
+
+    .admin-nav {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .admin-btn {
+        text-align: center;
+    }
+
+    .admin-table {
+        font-size: 13px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 10px 12px;
+    }
+}
+
+/* ========== 滚动条美化 ========== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
 }
