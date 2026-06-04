@@ -1,10 +1,28 @@
 <!DOCTYPE html>
-<html th:replace="index :: layout(content)"></html>
-<th:block th:fragment="content">
-    <h3>我的借阅记录</h3>
-    <div th:each="b : ${list}" style="margin:10px;background:white;padding:15px;border-radius:4px;">
-        <p>图书：[[${b.bookName}]] | 借阅时间：[[${b.borrowTime}]]</p>
-        <p th:if="${b.status == 1}">状态：借阅中 <a th:href="@{/borrow/return/{id}(id=${b.id},bookId=${b.bookId})}" style="color:blue;">归还</a></p>
-        <p th:if="${b.status == 2}">状态：已归还</p>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:replace="~{index :: layout(~{::content})}">
+    <div th:fragment="content">
+        <h2>我的借阅记录</h2>
+        <div class="form-card">
+            <table class="data-table">
+                <tr>
+                    <th>ID</th>
+                    <th>图书名称</th>
+                    <th>借阅时间</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                </tr>
+                <tr th:each="b : ${list}">
+                    <td th:text="${b.id}"></td>
+                    <td th:text="${b.bookName}"></td>
+                    <td th:text="${b.borrowTime}"></td>
+                    <td th:text="${b.status == 1 ? '借阅中' : '已归还'}"></td>
+                    <td>
+                        <a th:if="${b.status == 1}" th:href="@{/borrow/return/{id}(id=${b.id},bookId=${b.bookId})}" style="color:blue;">归还</a>
+                        <span th:if="${b.status == 2}">-</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
     </div>
-</th:block>
+</div>

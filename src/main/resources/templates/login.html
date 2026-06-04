@@ -9,7 +9,8 @@
 <body>
 <div class="form-box">
     <h2>用户登录</h2>
-    <div th:replace="fragments/msg :: msgTip(msg)"></div>
+    <!-- 登录页面里只需要保留这个 -->
+    <div th:text="${msg}" th:if="${msg}" style="color:red;text-align:center;margin:15px 0;"></div>
 
     <form action="/login" method="post" onsubmit="return checkLogin()">
         <div class="input-item">

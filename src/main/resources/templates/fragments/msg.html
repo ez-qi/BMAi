@@ -1,2 +1,5 @@
-<!-- templates/fragments/msg.html -->
-<div th:fragment="msgTip(msg)" th:if="${msg}" class="msg" th:text="${msg}"></div>
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="msgTip(msg)">
+    <div th:if="${msg}" style="color:red;text-align:center;margin:10px 0" th:text="${msg}"></div>
+</th:block>

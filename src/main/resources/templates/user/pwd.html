@@ -1,28 +1,22 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>修改密码</title>
-    <link rel="stylesheet" th:href="@{/css/common.css}">
-</head>
-<body class="admin-container">
-<h2>修改密码</h2>
-<!-- 引入后台导航片段 -->
-<div th:replace="fragments/adminNav :: adminNav"></div>
-
-<!-- 引入提示信息片段（复用样式） -->
-<div th:replace="fragments/msg :: msgTip(msg)"></div>
-
-<form method="post" action="/user/pwd" class="admin-form">
-    <div class="input-item">
-        <label>原密码</label>
-        <input type="password" name="oldPwd" required>
+<div th:replace="~{index :: layout(~{::content})}">
+    <div th:fragment="content">
+        <h2>修改密码</h2>
+        <!-- 提示信息 -->
+        <div th:if="${msg}" class="msg-tip" th:text="${msg}"></div>
+        <div class="form-card">
+            <form method="post" action="/user/pwd">
+                <div class="form-item">
+                    <label>原密码</label>
+                    <input type="password" name="oldPwd" required>
+                </div>
+                <div class="form-item">
+                    <label>新密码</label>
+                    <input type="password" name="newPwd" required>
+                </div>
+                <button type="submit" class="btn-submit">保存</button>
+            </form>
+        </div>
     </div>
-    <div class="input-item">
-        <label>新密码</label>
-        <input type="password" name="newPwd" required>
-    </div>
-    <button type="submit" class="btn" style="width: auto; padding: 0 20px;">保存</button>
-</form>
-</body>
-</html>
+</div>

@@ -4,6 +4,8 @@ import com.example.demo.entity.LoginLog;
 import com.example.demo.entity.User;
 import com.example.demo.mapper.LoginLogMapper;
 import com.example.demo.mapper.UserMapper;
+import com.example.demo.util.UserUtil;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -44,5 +46,21 @@ public class AdminController {
         List<LoginLog> logList = loginLogMapper.findAll();
         model.addAttribute("logList", logList);
         return "admin/log";
+    }
+
+    // 示例：AdminController的log方法
+    @GetMapping("/admin/log")
+    public String loginLog(Model model, HttpSession session) {
+        User loginUser = UserUtil.getLoginUser(session);
+        model.addAttribute("user", loginUser); // 必须传递
+        model.addAttribute("logList", loginLogMapper.findAll());
+        return "admin/log";
+    }
+
+    // 示例：UserController的info方法
+    @GetMapping("/user/info")
+    public String toInfoPage(Model model, HttpSession session) {
+        model.addAttribute("user", UserUtil.getLoginUser(session));
+        return "user/info";
     }
 }

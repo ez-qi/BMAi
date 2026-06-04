@@ -123,14 +123,16 @@ public class BaseController {
     // 首页
     @GetMapping("/index")
     public String index(Model model, HttpSession session) {
-        model.addAttribute("user", UserUtil.getLoginUser(session));
+        User loginUser = UserUtil.getLoginUser(session);
+        model.addAttribute("user", loginUser); // 必须传递
         return "index";
     }
 
     // 管理员首页
     @GetMapping("/admin/index")
     public String adminIndex(Model model, HttpSession session) {
-        model.addAttribute("user", UserUtil.getLoginUser(session));
+        User loginUser = UserUtil.getLoginUser(session);
+        model.addAttribute("user", loginUser); // 必须传递
         return "index";
     }
 
