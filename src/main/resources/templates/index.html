@@ -1,13 +1,62 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="utf-8">
-    <title>首页</title>
-    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <meta charset="UTF-8">
+    <title>图书管理系统</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:微软雅黑;}
+        .container{display:flex;height:100vh;}
+        /* 侧边栏 */
+        .sidebar{width:220px;background:#2f4050;color:white;padding:20px;}
+        .sidebar h2{text-align:center;margin-bottom:30px;}
+        .menu{list-style:none;}
+        .menu li{margin:15px 0;}
+        .menu a{color:white;text-decoration:none;display:block;padding:10px;border-radius:4px;}
+        .menu a:hover{background:#1ab394;}
+        /* 内容区 */
+        .content{flex:1;padding:30px;background:#f3f3f4;}
+        .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;}
+        .user-info{color:#666;}
+        .btn-logout{background:#f44336;color:white;padding:6px 12px;border-radius:4px;text-decoration:none;}
+    </style>
 </head>
-<body class="admin-container">
-<h1>欢迎 [[${session.loginUser.username}]]</h1>
-<!-- 引入后台导航片段 -->
-<div th:replace="fragments/adminNav :: adminNav"></div>
+<body>
+<div class="container">
+    <!-- 侧边栏：权限动态菜单 -->
+    <div class="sidebar">
+        <h2>图书管理系统</h2>
+        <ul class="menu">
+            <!-- 通用菜单 -->
+            <li><a th:href="@{/book/list}">📚 图书列表</a></li>
+            <li><a th:href="@{/borrow/my}">📖 我的借阅</a></li>
+            <li><a th:href="@{/user/info}">👤 个人中心</a></li>
+            <li><a th:href="@{/user/pwd}">🔑 修改密码</a></li>
+
+            <!-- 管理员专属菜单 -->
+            <li th:if="${user.role == 'admin'}"><hr style="border-color:#445;margin:10px 0"></li>
+            <li th:if="${user.role == 'admin'}"><a th:href="@{/admin/book}">⚙️ 图书管理</a></li>
+            <li th:if="${user.role == 'admin'}"><a th:href="@{/admin/user}">👥 用户管理</a></li>
+            <li th:if="${user.role == 'admin'}"><a th:href="@{/admin/borrow}">📋 借阅管理</a></li>
+            <li th:if="${user.role == 'admin'}"><a th:href="@{/admin/log}">📜 登录日志</a></li>
+        </ul>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="content">
+        <div class="top">
+            <h2>首页 - 欢迎使用</h2>
+            <div class="user-info">
+                欢迎您：<span th:text="${user.username}"></span> |
+                角色：<span th:text="${user.role == 'admin' ? '管理员' : '普通用户'}"></span>
+                <a th:href="@{/logout}" class="btn-logout">退出登录</a>
+            </div>
+        </div>
+        <div style="background:white;padding:30px;border-radius:8px;box-shadow:0 0 10px #eee;">
+            <h3>系统简介</h3>
+            <p style="margin:10px 0;color:#666;">1. 管理员可管理图书、用户、借阅记录、查看日志</p>
+            <p style="margin:10px 0;color:#666;">2. 普通用户可查看图书、借阅/归还图书、查看个人记录</p>
+        </div>
+    </div>
+</div>
 </body>
 </html>

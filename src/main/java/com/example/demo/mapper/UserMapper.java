@@ -11,9 +11,6 @@ public interface UserMapper {
     @Insert("INSERT INTO user(username,password,email,role,status) VALUES(#{username},#{password},#{email},'user',1)")
     int add(User user);
 
-    @Select("SELECT * FROM user")
-    List<User> list();
-
     @Update("UPDATE user SET password=#{password} WHERE id=#{id}")
     int updatePwd(@Param("id") Integer id, @Param("password") String password);
 
@@ -23,8 +20,10 @@ public interface UserMapper {
     @Delete("DELETE FROM user WHERE id=#{id}")
     int delete(Integer id);
 
-    // ========== 新增这行！解决 selectById 报错 ==========
     @Select("SELECT * FROM user WHERE id=#{id}")
     User selectById(Integer id);
+
+    // 保留findAll()，删除冗余的list()方法
+    @Select("SELECT * FROM user")
     List<User> findAll();
 }

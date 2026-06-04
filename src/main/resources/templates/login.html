@@ -9,7 +9,6 @@
 <body>
 <div class="form-box">
     <h2>用户登录</h2>
-    <!-- 引入提示信息片段 -->
     <div th:replace="fragments/msg :: msgTip(msg)"></div>
 
     <form action="/login" method="post" onsubmit="return checkLogin()">
@@ -36,6 +35,7 @@
     </div>
 </div>
 
-<script th:src="@{/validate.js}"></script>
+<!-- 修正路径：指向static/js/validate.js -->
+<script th:src="@{/js/validate.js}"></script>
 </body>
 </html>

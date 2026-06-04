@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html th:replace="index :: layout(content)"></html>
+<th:block th:fragment="content">
+    <h3>图书列表</h3>
+    <div th:each="book : ${bookList}" style="margin:10px;background:white;padding:15px;border-radius:4px;">
+        <h4>[[${book.bookName}]]</h4>
+        <p>作者：[[${book.author}]] | 出版社：[[${book.publish}]] | 库存：[[${book.stock}]]</p>
+        <a th:if="${book.stock > 0}" th:href="@{/borrow/add/{id}(id=${book.id})}" style="color:green;">借阅图书</a>
+        <span th:if="${book.stock == 0}" style="color:red;">库存不足</span>
+    </div>
+</th:block>

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html th:replace="index :: layout(content)"></html>
+<th:block th:fragment="content">
+    <h3>我的借阅记录</h3>
+    <div th:each="b : ${list}" style="margin:10px;background:white;padding:15px;border-radius:4px;">
+        <p>图书：[[${b.bookName}]] | 借阅时间：[[${b.borrowTime}]]</p>
+        <p th:if="${b.status == 1}">状态：借阅中 <a th:href="@{/borrow/return/{id}(id=${b.id},bookId=${b.bookId})}" style="color:blue;">归还</a></p>
+        <p th:if="${b.status == 2}">状态：已归还</p>
+    </div>
+</th:block>
