@@ -1,31 +1,37 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<div th:replace="~{index :: layout(~{::content})}">
+    <div th:replace="~{layout/base :: layout(~{::content}, '图书列表', 'book-list')}">
     <div th:fragment="content">
-        <h2>图书列表</h2>
-        <div th:if="${msg}" class="msg-tip" th:text="${msg}"></div>
-        <div class="form-card">
-            <table class="data-table">
-                <tr>
-                    <th>ID</th>
-                    <th>图书名称</th>
-                    <th>作者</th>
-                    <th>出版社</th>
-                    <th>库存</th>
-                    <th>操作</th>
-                </tr>
-                <tr th:each="book : ${bookList}">
-                    <td th:text="${book.id}"></td>
-                    <td th:text="${book.bookName}"></td>
-                    <td th:text="${book.author}"></td>
-                    <td th:text="${book.publish}"></td>
-                    <td th:text="${book.stock}"></td>
-                    <td>
-                        <a th:if="${book.stock > 0}" th:href="@{/borrow/add/{id}(id=${book.id})}" style="color:green;">借阅</a>
-                        <span th:if="${book.stock == 0}" style="color:red;">库存不足</span>
-                    </td>
-                </tr>
-            </table>
-        </div>
+        <h2>📚 图书列表</h2>
+
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>图书名称</th>
+                <th>作者</th>
+                <th>出版社</th>
+                <th>库存</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="book : ${bookList}">
+                <td th:text="${book.id}">...</td>
+                <td th:text="${book.bookName}">...</td>
+                <td th:text="${book.author}">...</td>
+                <td th:text="${book.publish}">...</td>
+                <td th:text="${book.stock}">...</td>
+                <td>
+                    <a th:if="${book.stock > 0}" th:href="@{/borrow/add/{id}(id=${book.id})}" style="color:#1ab394;">借阅</a>
+                    <span th:if="${book.stock == 0}" style="color:#999;">库存不足</span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(bookList)}">
+                <td colspan="6" class="text-center">暂无图书数据</td>
+            </tr>
+            </tbody>
+        </table>
     </div>
 </div>
+</html>

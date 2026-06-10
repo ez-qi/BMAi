@@ -1,28 +1,38 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<div th:replace="~{index :: layout(~{::content})}">
+<div th:replace="~{layout/base :: layout(~{::content}, '我的借阅', 'borrow-my')}">
     <div th:fragment="content">
-        <h2>我的借阅记录</h2>
-        <div class="form-card">
-            <table class="data-table">
-                <tr>
-                    <th>ID</th>
-                    <th>图书名称</th>
-                    <th>借阅时间</th>
-                    <th>状态</th>
-                    <th>操作</th>
-                </tr>
-                <tr th:each="b : ${list}">
-                    <td th:text="${b.id}"></td>
-                    <td th:text="${b.bookName}"></td>
-                    <td th:text="${b.borrowTime}"></td>
-                    <td th:text="${b.status == 1 ? '借阅中' : '已归还'}"></td>
-                    <td>
-                        <a th:if="${b.status == 1}" th:href="@{/borrow/return/{id}(id=${b.id},bookId=${b.bookId})}" style="color:blue;">归还</a>
-                        <span th:if="${b.status == 2}">-</span>
-                    </td>
-                </tr>
-            </table>
-        </div>
+        <h2>📖 我的借阅记录</h2>
+
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>图书名称</th>
+                <th>借阅时间</th>
+                <th>状态</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="b : ${list}">
+                <td th:text="${b.id}">...</td>
+                <td th:text="${b.bookName}">...</td>
+                <td th:text="${#temporals.format(b.borrowTime, 'yyyy-MM-dd HH:mm:ss')}">...</td>
+                <td>
+                    <span th:if="${b.status == 1}" style="color:#f0ad4e;">借阅中</span>
+                    <span th:if="${b.status == 2}" style="color:#5cb85c;">已归还</span>
+                </td>
+                <td>
+                    <a th:if="${b.status == 1}" th:href="@{/borrow/return/{id}(id=${b.id}, bookId=${b.bookId})}" style="color:#1ab394;">归还</a>
+                    <span th:if="${b.status == 2}">-</span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(list)}">
+                <td colspan="5" class="text-center">暂无借阅记录</td>
+            </tr>
+            </tbody>
+        </table>
     </div>
 </div>
+</html>

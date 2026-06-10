@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:fragment="header" class="header">
+    <h1>📚 图书管理系统</h1>
+    <div class="user-info">
+        欢迎您：<strong th:text="${session.loginUser.username}">用户</strong> |
+        角色：<span th:text="${session.loginUser.role == 'admin' ? '管理员' : '普通用户'}">普通用户</span>
+        <a th:href="@{/logout}">退出登录</a>
+    </div>
+</div>
+</html>
