@@ -4,16 +4,23 @@
     <div th:fragment="content">
         <h2>🔑 修改密码</h2>
 
-        <form method="post" th:action="@{/user/pwd}">
+        <form method="post" th:action="@{/user/pwd}" style="max-width: 500px;">
             <div class="form-item">
                 <label>原密码</label>
-                <input type="password" name="oldPwd" required>
+                <input type="password" name="oldPwd" placeholder="请输入原密码" required>
             </div>
             <div class="form-item">
                 <label>新密码</label>
-                <input type="password" name="newPwd" required>
+                <input type="password" name="newPwd" placeholder="请输入新密码" required>
             </div>
-            <button type="submit" class="btn-submit">确认修改</button>
+            <div class="form-item">
+                <label>确认新密码</label>
+                <input type="password" name="confirmPwd" placeholder="请再次输入新密码" required>
+            </div>
+            <div style="display: flex; gap: 12px; margin-left: 116px;">
+                <button type="submit" class="btn-submit">🔐 确认修改</button>
+                <a th:href="@{/user/info}" style="padding: 10px 24px; background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; box-shadow: 0 4px 14px rgba(100, 116, 139, 0.3); transition: all 0.3s;">↩️ 返回</a>
+            </div>
         </form>
     </div>
 </div>

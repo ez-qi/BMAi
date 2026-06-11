@@ -5,14 +5,26 @@
         <h2>⚙️ 图书管理</h2>
 
         <!-- 添加图书表单 -->
-        <div style="background:#f9f9f9;padding:20px;margin-bottom:20px;border-radius:8px;">
-            <h3>添加新图书</h3>
-            <form method="post" th:action="@{/admin/book/add}" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:15px;">
-                <input type="text" name="bookName" placeholder="图书名称" required style="padding:8px;border:1px solid #ddd;border-radius:4px;">
-                <input type="text" name="author" placeholder="作者" style="padding:8px;border:1px solid #ddd;border-radius:4px;">
-                <input type="text" name="publish" placeholder="出版社" style="padding:8px;border:1px solid #ddd;border-radius:4px;">
-                <input type="number" name="stock" placeholder="库存" value="1" style="padding:8px;border:1px solid #ddd;border-radius:4px;width:80px;">
-                <button type="submit" style="padding:8px 20px;background:#1ab394;color:white;border:none;border-radius:4px;cursor:pointer;">添加</button>
+        <div style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); padding: 28px; margin-bottom: 28px; border-radius: 16px; border: 1px solid #e2e8f0;">
+            <h3 style="font-size: 18px; color: #1e293b; margin-bottom: 20px; font-weight: 600;">📖 添加新图书</h3>
+            <form method="post" th:action="@{/admin/book/add}" style="display:flex; gap:14px; flex-wrap:wrap; align-items: flex-end;">
+                <div style="flex: 1; min-width: 160px;">
+                    <label style="display:block; font-size: 12px; color: #64748b; margin-bottom: 6px; font-weight: 500;">图书名称</label>
+                    <input type="text" name="bookName" placeholder="图书名称" required style="padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 10px; width: 100%; font-size: 14px; transition: all 0.3s; background: white;">
+                </div>
+                <div style="flex: 1; min-width: 140px;">
+                    <label style="display:block; font-size: 12px; color: #64748b; margin-bottom: 6px; font-weight: 500;">作者</label>
+                    <input type="text" name="author" placeholder="作者" style="padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 10px; width: 100%; font-size: 14px; transition: all 0.3s; background: white;">
+                </div>
+                <div style="flex: 1; min-width: 140px;">
+                    <label style="display:block; font-size: 12px; color: #64748b; margin-bottom: 6px; font-weight: 500;">出版社</label>
+                    <input type="text" name="publish" placeholder="出版社" style="padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 10px; width: 100%; font-size: 14px; transition: all 0.3s; background: white;">
+                </div>
+                <div style="width: 100px;">
+                    <label style="display:block; font-size: 12px; color: #64748b; margin-bottom: 6px; font-weight: 500;">库存</label>
+                    <input type="number" name="stock" placeholder="库存" value="1" style="padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 10px; width: 100%; font-size: 14px; transition: all 0.3s; background: white;">
+                </div>
+                <button type="submit" style="padding: 10px 24px; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.3s; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);">➕ 添加</button>
             </form>
         </div>
 
@@ -31,17 +43,20 @@
             <tbody>
             <tr th:each="book : ${bookList}">
                 <td th:text="${book.id}">...</td>
-                <td th:text="${book.bookName}">...</td>
+                <td th:text="${book.bookName}" style="font-weight: 600; color: #1e293b;">...</td>
                 <td th:text="${book.author}">...</td>
                 <td th:text="${book.publish}">...</td>
-                <td th:text="${book.stock}">...</td>
                 <td>
-                    <a th:href="@{/admin/book/edit/{id}(id=${book.id})}" style="color:#1ab394;">编辑</a>
-                    <a th:href="@{/admin/book/delete/{id}(id=${book.id})}" style="color:#f44336;margin-left:10px;" onclick="return confirm('确认删除吗？')">删除</a>
+                    <span th:if="${book.stock > 0}" class="badge badge-success" th:text="${book.stock + ' 本'}">...</span>
+                    <span th:if="${book.stock == 0}" class="badge badge-danger">缺货</span>
+                </td>
+                <td>
+                    <a th:href="@{/admin/book/edit/{id}(id=${book.id})}" style="color: #6366f1; font-weight: 500; padding: 4px 10px; border-radius: 6px; transition: all 0.3s;">✏️ 编辑</a>
+                    <a th:href="@{/admin/book/delete/{id}(id=${book.id})}" style="color: #ef4444; margin-left: 10px; font-weight: 500; padding: 4px 10px; border-radius: 6px; transition: all 0.3s;" onclick="return confirm('确认删除吗？')">🗑️ 删除</a>
                 </td>
             </tr>
             <tr th:if="${#lists.isEmpty(bookList)}">
-                <td colspan="6" class="text-center">暂无图书数据</td>
+                <td colspan="6" class="text-center">📭 暂无图书数据</td>
             </tr>
             </tbody>
         </table>

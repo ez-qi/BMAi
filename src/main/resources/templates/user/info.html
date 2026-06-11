@@ -4,24 +4,40 @@
     <div th:fragment="content">
         <h2>👤 个人信息</h2>
 
-        <table class="data-table">
-            <tr>
-                <th style="width:120px;">用户名</th>
-                <td th:text="${session.loginUser.username}">...</td>
-            </tr>
-            <tr>
-                <th>邮箱</th>
-                <td th:text="${session.loginUser.email}">...</td>
-            </tr>
-            <tr>
-                <th>角色</th>
-                <td th:text="${session.loginUser.role == 'admin' ? '管理员' : '普通用户'}">...</td>
-            </tr>
-            <tr>
-                <th>状态</th>
-                <td th:text="${session.loginUser.status == 1 ? '正常' : '禁用'}">...</td>
-            </tr>
-        </table>
+        <div style="max-width: 600px;">
+            <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 32px; padding: 24px; background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border-radius: 16px; border: 1px solid #e2e8f0;">
+                <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);">👤</div>
+                <div>
+                    <div style="font-size: 20px; font-weight: 700; color: #1e293b;" th:text="${session.loginUser.username}">...</div>
+                    <div style="font-size: 14px; color: #64748b; margin-top: 4px;" th:text="${session.loginUser.email}">...</div>
+                </div>
+            </div>
+
+            <table class="data-table">
+                <tr>
+                    <th style="width: 120px; background: #f8fafc;">用户名</th>
+                    <td th:text="${session.loginUser.username}" style="font-weight: 500;">...</td>
+                </tr>
+                <tr>
+                    <th style="background: #f8fafc;">邮箱</th>
+                    <td th:text="${session.loginUser.email}">...</td>
+                </tr>
+                <tr>
+                    <th style="background: #f8fafc;">角色</th>
+                    <td>
+                        <span th:if="${session.loginUser.role == 'admin'}" class="badge" style="background: rgba(99, 102, 241, 0.15); color: #4f46e5;">👑 管理员</span>
+                        <span th:if="${session.loginUser.role != 'admin'}" class="badge" style="background: rgba(148, 163, 184, 0.15); color: #475569;">👤 普通用户</span>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="background: #f8fafc;">状态</th>
+                    <td>
+                        <span th:if="${session.loginUser.status == 1}" class="badge badge-success">🟢 正常</span>
+                        <span th:if="${session.loginUser.status == 0}" class="badge badge-danger">🔴 禁用</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
     </div>
 </div>
 </html>

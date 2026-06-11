@@ -18,27 +18,30 @@
             <tbody>
             <tr th:each="user : ${userList}">
                 <td th:text="${user.id}">...</td>
-                <td th:text="${user.username}">...</td>
-                <td th:text="${user.email}">...</td>
-                <td th:text="${user.role == 'admin' ? '管理员' : '普通用户'}">...</td>
+                <td th:text="${user.username}" style="font-weight: 500; color: #1e293b;">...</td>
+                <td th:text="${user.email}" style="color: #64748b;">...</td>
                 <td>
-                    <span th:if="${user.status == 1}" style="color:#5cb85c;">启用</span>
-                    <span th:if="${user.status == 0}" style="color:#f44336;">禁用</span>
+                    <span th:if="${user.role == 'admin'}" class="badge" style="background: rgba(99, 102, 241, 0.15); color: #4f46e5;">👑 管理员</span>
+                    <span th:if="${user.role != 'admin'}" class="badge" style="background: rgba(148, 163, 184, 0.15); color: #475569;">👤 普通用户</span>
+                </td>
+                <td>
+                    <span th:if="${user.status == 1}" class="badge badge-success">🟢 启用</span>
+                    <span th:if="${user.status == 0}" class="badge badge-danger">🔴 禁用</span>
                 </td>
                 <td>
                     <form method="post" th:action="@{/admin/user/toggle}" style="display:inline;">
                         <input type="hidden" name="id" th:value="${user.id}">
                         <input type="hidden" name="status" th:value="${user.status == 1 ? 0 : 1}">
-                        <button type="submit" style="background:none;border:none;color:#1ab394;cursor:pointer;">
-                            <span th:if="${user.status == 1}">禁用</span>
-                            <span th:if="${user.status == 0}">启用</span>
+                        <button type="submit" style="background: none; border: none; color: #6366f1; cursor: pointer; font-weight: 500; padding: 4px 10px; border-radius: 6px; transition: all 0.3s; font-size: 14px;">
+                            <span th:if="${user.status == 1}">🚫 禁用</span>
+                            <span th:if="${user.status == 0}">✅ 启用</span>
                         </button>
                     </form>
-                    <a th:if="${user.role != 'admin'}" th:href="@{/admin/user/delete/{id}(id=${user.id})}" style="color:#f44336;margin-left:10px;" onclick="return confirm('确认删除吗？')">删除</a>
+                    <a th:if="${user.role != 'admin'}" th:href="@{/admin/user/delete/{id}(id=${user.id})}" style="color: #ef4444; margin-left: 10px; font-weight: 500; padding: 4px 10px; border-radius: 6px; transition: all 0.3s;" onclick="return confirm('确认删除吗？')">🗑️ 删除</a>
                 </td>
             </tr>
             <tr th:if="${#lists.isEmpty(userList)}">
-                <td colspan="6" class="text-center">暂无用户数据</td>
+                <td colspan="6" class="text-center">📭 暂无用户数据</td>
             </tr>
             </tbody>
         </table>

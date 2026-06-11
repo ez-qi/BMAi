@@ -47,7 +47,10 @@ public class BaseController {
     public String index(HttpSession session) {
         return UserUtil.getLoginUser(session) != null ? "redirect:/book/list" : "redirect:/login";
     }
-
+    @GetMapping("/hello")
+    public String hello() {
+        return "hello";
+    }
     @GetMapping("/login")
     public String loginPage() {
         return "auth/login";

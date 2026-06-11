@@ -17,19 +17,19 @@
             <tbody>
             <tr th:each="b : ${list}">
                 <td th:text="${b.id}">...</td>
-                <td th:text="${b.bookName}">...</td>
-                <td th:text="${#temporals.format(b.borrowTime, 'yyyy-MM-dd HH:mm:ss')}">...</td>
+                <td th:text="${b.bookName}" style="font-weight: 600; color: #1e293b;">...</td>
+                <td th:text="${#temporals.format(b.borrowTime, 'yyyy-MM-dd HH:mm:ss')}" style="color: #64748b; font-size: 13px;">...</td>
                 <td>
-                    <span th:if="${b.status == 1}" style="color:#f0ad4e;">借阅中</span>
-                    <span th:if="${b.status == 2}" style="color:#5cb85c;">已归还</span>
+                    <span th:if="${b.status == 1}" class="badge badge-warning">📖 借阅中</span>
+                    <span th:if="${b.status == 2}" class="badge badge-success">✅ 已归还</span>
                 </td>
                 <td>
-                    <a th:if="${b.status == 1}" th:href="@{/borrow/return/{id}(id=${b.id}, bookId=${b.bookId})}" style="color:#1ab394;">归还</a>
-                    <span th:if="${b.status == 2}">-</span>
+                    <a th:if="${b.status == 1}" th:href="@{/borrow/return/{id}(id=${b.id}, bookId=${b.bookId})}" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 6px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3); transition: all 0.3s; display: inline-block;">↩️ 归还</a>
+                    <span th:if="${b.status == 2}" style="color: #94a3b8;">-</span>
                 </td>
             </tr>
             <tr th:if="${#lists.isEmpty(list)}">
-                <td colspan="5" class="text-center">暂无借阅记录</td>
+                <td colspan="5" class="text-center">📭 暂无借阅记录</td>
             </tr>
             </tbody>
         </table>

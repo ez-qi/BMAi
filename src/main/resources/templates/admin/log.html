@@ -16,12 +16,12 @@
             <tbody>
             <tr th:each="log : ${logList}">
                 <td th:text="${log.id}">...</td>
-                <td th:text="${log.username}">...</td>
-                <td th:text="${log.ip}">...</td>
-                <td th:text="${#temporals.format(log.loginTime, 'yyyy-MM-dd HH:mm:ss')}">...</td>
+                <td th:text="${log.username}" style="font-weight: 500; color: #1e293b;">...</td>
+                <td><span style="font-family: monospace; background: #f1f5f9; padding: 4px 10px; border-radius: 6px; font-size: 13px; color: #475569;" th:text="${log.ip}">...</span></td>
+                <td th:text="${#temporals.format(log.loginTime, 'yyyy-MM-dd HH:mm:ss')}" style="color: #64748b; font-size: 13px;">...</td>
             </tr>
             <tr th:if="${#lists.isEmpty(logList)}">
-                <td colspan="4" class="text-center">暂无登录日志</td>
+                <td colspan="4" class="text-center">📭 暂无登录日志</td>
             </tr>
             </tbody>
         </table>

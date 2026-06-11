@@ -1,18 +1,52 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <div th:fragment="sidebar" class="sidebar">
-    <ul class="menu">
-        <li><a th:href="@{/book/list}" th:classappend="${currentPage == 'book-list'} ? 'active'">📚 图书列表</a></li>
-        <li><a th:href="@{/borrow/my}" th:classappend="${currentPage == 'borrow-my'} ? 'active'">📖 我的借阅</a></li>
-        <li><a th:href="@{/user/info}" th:classappend="${currentPage == 'user-info'} ? 'active'">👤 个人中心</a></li>
-        <li><a th:href="@{/user/pwd}" th:classappend="${currentPage == 'user-pwd'} ? 'active'">🔑 修改密码</a></li>
+    <ul class="sidebar-menu">
+        <!-- 公共菜单 -->
+        <li>
+            <a th:href="@{/book/list}" th:classappend="${currentPage == 'book-list'} ? 'active'">
+                <span>📚</span> 图书列表
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/borrow/my}" th:classappend="${currentPage == 'borrow-my'} ? 'active'">
+                <span>📖</span> 我的借阅
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/user/info}" th:classappend="${currentPage == 'user-info'} ? 'active'">
+                <span>👤</span> 个人中心
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/user/pwd}" th:classappend="${currentPage == 'user-pwd'} ? 'active'">
+                <span>🔑</span> 修改密码
+            </a>
+        </li>
 
+        <!-- 管理员专属菜单 -->
         <th:block th:if="${session.loginUser != null and session.loginUser.role == 'admin'}">
-            <li><hr style="border-color:#3a5165;margin:15px 0"></li>
-            <li><a th:href="@{/admin/book}" th:classappend="${currentPage == 'admin-book'} ? 'active'">⚙️ 图书管理</a></li>
-            <li><a th:href="@{/admin/user}" th:classappend="${currentPage == 'admin-user'} ? 'active'">👥 用户管理</a></li>
-            <li><a th:href="@{/admin/borrow}" th:classappend="${currentPage == 'admin-borrow'} ? 'active'">📋 借阅管理</a></li>
-            <li><a th:href="@{/admin/log}" th:classappend="${currentPage == 'admin-log'} ? 'active'">📜 登录日志</a></li>
+            <hr class="sidebar-divider">
+            <li>
+                <a th:href="@{/admin/book}" th:classappend="${currentPage == 'admin-book'} ? 'active'">
+                    <span>⚙️</span> 图书管理
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/admin/user}" th:classappend="${currentPage == 'admin-user'} ? 'active'">
+                    <span>👥</span> 用户管理
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/admin/borrow}" th:classappend="${currentPage == 'admin-borrow'} ? 'active'">
+                    <span>📋</span> 借阅管理
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/admin/log}" th:classappend="${currentPage == 'admin-log'} ? 'active'">
+                    <span>📜</span> 登录日志
+                </a>
+            </li>
         </th:block>
     </ul>
 </div>

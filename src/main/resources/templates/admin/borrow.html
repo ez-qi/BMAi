@@ -6,35 +6,35 @@
 
         <table class="data-table">
             <thead>
-                <tr>
-                    <th>借阅ID</th>
-                    <th>用户名</th>
-                    <th>图书名称</th>
-                    <th>借阅时间</th>
-                    <th>归还时间</th>
-                    <th>状态</th>
-                    <th>操作</th>
-                </tr>
+            <tr>
+                <th>借阅ID</th>
+                <th>用户名</th>
+                <th>图书名称</th>
+                <th>借阅时间</th>
+                <th>归还时间</th>
+                <th>状态</th>
+                <th>操作</th>
+            </tr>
             </thead>
             <tbody>
-                <tr th:each="borrow : ${list}">
-                    <td th:text="${borrow.id}">...</td>
-                    <td th:text="${borrow.username}">...</td>
-                    <td th:text="${borrow.bookName}">...</td>
-                    <td th:text="${#temporals.format(borrow.borrowTime, 'yyyy-MM-dd HH:mm:ss')}">...</td>
-                    <td th:text="${borrow.returnTime != null ? #temporals.format(borrow.returnTime, 'yyyy-MM-dd HH:mm:ss') : '-'}">...</td>
-                    <td>
-                        <span th:if="${borrow.status == 1}" style="color:#f0ad4e;">借阅中</span>
-                        <span th:if="${borrow.status == 2}" style="color:#5cb85c;">已归还</span>
-                    </td>
-                    <td>
-                        <a th:if="${borrow.status == 1}" th:href="@{/admin/borrow/forceReturn/{id}(id=${borrow.id}, bookId=${borrow.bookId})}" style="color:#f44336;" onclick="return confirm('确认强制归还吗？')">强制归还</a>
-                        <span th:if="${borrow.status == 2}">-</span>
-                    </td>
-                </tr>
-                <tr th:if="${#lists.isEmpty(list)}">
-                    <td colspan="7" class="text-center">暂无借阅记录</td>
-                </tr>
+            <tr th:each="borrow : ${list}">
+                <td th:text="${borrow.id}">...</td>
+                <td th:text="${borrow.username}" style="font-weight: 500; color: #1e293b;">...</td>
+                <td th:text="${borrow.bookName}" style="font-weight: 500;">...</td>
+                <td th:text="${#temporals.format(borrow.borrowTime, 'yyyy-MM-dd HH:mm:ss')}" style="color: #64748b; font-size: 13px;">...</td>
+                <td th:text="${borrow.returnTime != null ? #temporals.format(borrow.returnTime, 'yyyy-MM-dd HH:mm:ss') : '-'}" style="color: #64748b; font-size: 13px;">...</td>
+                <td>
+                    <span th:if="${borrow.status == 1}" class="badge badge-warning">📖 借阅中</span>
+                    <span th:if="${borrow.status == 2}" class="badge badge-success">✅ 已归还</span>
+                </td>
+                <td>
+                    <a th:if="${borrow.status == 1}" th:href="@{/admin/borrow/forceReturn/{id}(id=${borrow.id}, bookId=${borrow.bookId})}" style="color: #ef4444; font-weight: 500; padding: 4px 10px; border-radius: 6px; transition: all 0.3s;" onclick="return confirm('确认强制归还吗？')">⚡ 强制归还</a>
+                    <span th:if="${borrow.status == 2}" style="color: #94a3b8;">-</span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(list)}">
+                <td colspan="7" class="text-center">📭 暂无借阅记录</td>
+            </tr>
             </tbody>
         </table>
     </div>

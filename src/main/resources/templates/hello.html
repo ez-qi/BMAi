@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<div th:replace="~{layout/base :: layout(~{::content}, '测试布局', 'test')}">
+    <div th:fragment="content">
+        <h2>这是测试内容</h2>
+        <p>如果背景是渐变色，说明布局生效。</p>
+    </div>
+</div>
