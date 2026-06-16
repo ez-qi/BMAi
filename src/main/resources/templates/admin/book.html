@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<div th:replace="~{layout/base :: layout(~{::content}, '图书管理', 'admin-book')}">
-    <div th:fragment="content">
+<html xmlns:th="http://www.thymeleaf.org" 
+th:replace="~{layout/base :: page('图书管理', ~{::content}, 'admin-book')}">
+<div th:fragment="content">
         <h2>⚙️ 图书管理</h2>
 
         <!-- 添加图书表单 -->
@@ -60,6 +60,7 @@
             </tr>
             </tbody>
         </table>
-    </div>
+    
 </div>
+</body>
 </html>
